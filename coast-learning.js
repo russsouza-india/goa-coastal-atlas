@@ -6,3 +6,26 @@
 ];const grid=document.querySelector(".learning-grid");if(!grid)return;const cards=[...grid.querySelectorAll("article")];const dialog=document.createElement("dialog");dialog.className="coast-learning-dialog";dialog.setAttribute("aria-label","Coastal geography learning panel");dialog.innerHTML='<button class="dialog-close" type="button" aria-label="Close">×</button><div class="coast-learning-content"></div>';document.body.appendChild(dialog);const content=dialog.querySelector(".coast-learning-content");dialog.querySelector(".dialog-close").addEventListener("click",()=>{if(typeof dialog.close==="function")dialog.close();else{dialog.removeAttribute("open");dialog.style.display="none"}});dialog.addEventListener("click",e=>{if(e.target===dialog){if(typeof dialog.close==="function")dialog.close();else{dialog.removeAttribute("open");dialog.style.display="none"}}});cards.forEach((card,i)=>{const t=topics[i];if(!t)return;const icon=card.querySelector(".learning-icon")?.outerHTML||"";const summary=card.querySelector("p")?.textContent||"";card.innerHTML='<button type="button" aria-haspopup="dialog" aria-label="Read about '+t.title+'">'+icon+'<h3>'+t.title+'</h3><p>'+summary+'</p><span class="learn-more">EXPLORE THIS TOPIC →</span></button>';card.querySelector("button").addEventListener("click",()=>{content.innerHTML='<p>READ THE COAST · GEOGRAPHY GUIDE</p><h2>'+t.title+'</h2><p>'+t.intro+'</p>'+t.sections.map(s=>'<h3>'+s[0]+'</h3>'+(Array.isArray(s[1])?'<ul>'+s[1].map(x=>'<li>'+x+'</li>').join("")+'</ul>':'<p>'+s[1]+'</p>')).join("")+'<div class="coast-tip"><strong>Field note</strong><br>'+t.tip+'</div>';if(typeof dialog.showModal==="function"){dialog.showModal()}else{dialog.setAttribute("open","");dialog.style.display="block";dialog.style.position="fixed";dialog.style.zIndex="9999";dialog.style.inset="5% auto auto 50%";dialog.style.transform="translateX(-50%)"}})})})();
 /* GyaanMap Goa copyright notice; independent of learning controls. */
 (()=>{function addCopyright(){if(document.getElementById("gyaanmap-copyright"))return;const existing=document.querySelector("footer");const box=document.createElement(existing?"div":"footer");box.id="gyaanmap-copyright";box.style.cssText="margin-top:12px;padding:12px;text-align:center;font-size:13px;line-height:1.6;border-top:1px solid currentColor";box.innerHTML='© 2026 Russell De Souza Ph.D., Principal, Nirmala Institute of Education, Panaji-Goa.<br>Funded by the Goa State Research Foundation (GSRF), Government of Goa.<br>Original materials and application code: <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/" style="color:inherit;text-decoration:underline">CC BY-NC 4.0 International</a>. Third-party licences remain applicable.';(existing||document.body).appendChild(box)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addCopyright,{once:true});else addCopyright()})();
+
+;(()=>{
+ const mobile=matchMedia('(max-width:850px)');
+ const jump=selector=>document.querySelector(selector)?.scrollIntoView({block:'start'});
+ const bar=document.createElement('nav');
+ bar.className='phoneNav';bar.setAttribute('aria-label','Quick links');
+ for(const [label,target] of [["Map", "#map"], ["Beach", "#detailContent"], ["Search", ".toolbar"]]){
+   if(!document.querySelector(target))continue;
+   const btn=document.createElement('button');btn.type='button';btn.textContent=label;
+   btn.onclick=()=>jump(target);bar.append(btn);
+ }
+ const anchor=document.querySelector('.toolbar');
+ if(anchor)anchor.before(bar);
+ 
+ const back=document.createElement('button');back.className='phoneBack';back.type='button';
+ back.textContent='Back to map';back.onclick=()=>jump('.toolbar');
+ document.querySelector('#detailContent').after(back);
+ 
+ document.addEventListener('click',e=>{
+   if(mobile.matches&&e.target.closest('.leaflet-popup-content button'))requestAnimationFrame(()=>jump('#detailContent'));
+ },true);
+ 
+})();
